@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Core
 {
@@ -14,7 +15,13 @@ namespace Core
         private void Awake()
         {
             _canvas = GetComponent<Canvas>();
-            if (_canvas == null) _canvas = gameObject.AddComponent<Canvas>();
+            if (_canvas == null)
+            {
+                _canvas = gameObject.AddComponent<Canvas>();
+                _canvas.overrideSorting = true;
+                gameObject.AddComponent<GraphicRaycaster>();
+            }
+            
             OnInit();
         }
 

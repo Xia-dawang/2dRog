@@ -1,5 +1,4 @@
-﻿using Core;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace Core
@@ -7,7 +6,7 @@ namespace Core
     public class UIManager : MonoBehaviour
     {
         public static UIManager Instance { get; private set; }
-        private Dictionary<string, GameObject> openPanels = new Dictionary<string, GameObject>();
+        private readonly Dictionary<string, GameObject> _openPanels = new Dictionary<string, GameObject>();
         private readonly Stack<UIPanel> _panelStack = new Stack<UIPanel>();
         [SerializeField] private Transform uiRoot;
 
@@ -27,7 +26,7 @@ namespace Core
 
         public T Open<T>(string panelName) where T : UIPanel
         {
-            if (openPanels.TryGetValue(panelName, out GameObject existing))
+            if (_openPanels.TryGetValue(panelName, out GameObject existing))
             {
                 existing.SetActive(true);
                 SetSortingOrder(existing, _panelStack.Count * 10);
@@ -45,14 +44,14 @@ namespace Core
             GameObject panel = Instantiate(prefab, uiRoot);
             var uiPanel = panel.GetComponent<T>();
             SetSortingOrder(panel, _panelStack.Count * 10);
-            openPanels.Add(panelName, panel);
+            _openPanels.Add(panelName, panel);
             _panelStack.Push(uiPanel);
             return uiPanel;
         }
 
         public void Close(string panelName)
         {
-            if (openPanels.TryGetValue(panelName, out GameObject existing))
+            if (_openPanels.TryGetValue(panelName, out GameObject existing))
             {
                 UIPanel uiPanel = existing.GetComponent<UIPanel>();
                 Stack<UIPanel> currentStack = new Stack<UIPanel>();
